@@ -39,7 +39,6 @@ If a key is ever pasted into a chat, an issue, a screenshot or a commit, rotate 
 
 ## Accepted risks
 
-- **React Router 6, moderate:** open redirect through a backslash in a link. Every programmatic navigation goes through `isAppPath`, which refuses backslashes, and links are constants. The server-rendering advisory does not apply. The fix is version 7, a major upgrade.
 - **Development tools** (vitest, esbuild and their dependencies) have advisories that need major upgrades. They are not part of the built site or the images.
 - Limits are in memory and per process. They reset on restart.
 - On Render the client address depends on Render's proxy headers, which have not been verified. The total AI budget does not depend on them.
