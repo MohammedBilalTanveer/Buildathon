@@ -1,0 +1,22 @@
+# Create a Render Blueprint from the repository root.
+services:
+  - type: web
+    name: seekhscape-api
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      # Enter the exact Vercel production origin during Blueprint creation.
+      - key: CORS_ORIGINS
+        sync: false
+      # Supply the existing Render Postgres internal connection URL.
+      - key: DATABASE_URL
+        sync: false
